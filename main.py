@@ -14,7 +14,7 @@ for s in range(32):
  v=[0,0,2,4,7,11,16,0][r]-(f in(0,7))+(3 if 2<=r<=5 and 2<=f<=5 else 0)
  if r==0:v+=8 if f in(2,6)else 4 if f==4 else 0
  PM.append(v);PK.append(3*(min(f,7-f)+min(r,7-r))-6)
-KV=175;MATE=10**5;BUD=14000;CR=(7,0);TT={};ND=[0]
+KV=175;MATE=10**5;BUD=20000;CR=(7,0);TT={};ND=[0]
 D=lambda s,k:range(4)if k else(0,1)if s==0 else(2,3)
 def jmp(s,q,king,oc,th,tk,ph,want,fr,res):
  any=False
@@ -65,7 +65,7 @@ def order(b,s,mv,tm):
  mv.sort(key=key)
 def sr(b,s,d,al,be,ply,nc):
  ND[0]+=1
- if ND[0]>60000:raise ValueError
+ if ND[0]>80000:raise ValueError
  if nc>=40:return 0
  key=(*b,s);tm=None
  e=TT.get(key)if d>0 else None
